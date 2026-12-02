@@ -45,6 +45,53 @@ Platform ini juga dilengkapi dengan panel khusus Administrator untuk memverifika
 
 ---
 
+## 📂 Struktur Folder Proyek
+
+Struktur direktori proyek mengikuti standar arsitektur resmi **Laravel (MVC + Livewire)** yang modular dan mudah dipelihara:
+
+```text
+e-report/
+├── api/                        # Entry point serverless untuk deployment Vercel
+│   └── index.php
+├── app/                        # Logika inti aplikasi (Backend)
+│   ├── Http/
+│   │   ├── Controllers/        # Controller HTTP (LogoutController, dll.)
+│   │   └── Middleware/         # Middleware autentikasi & RBAC (EnsureRole)
+│   ├── Livewire/               # Komponen interaktif Fullstack (Admin, Warga, Auth)
+│   │   ├── Admin/              # Dashboard & manajemen laporan administrator
+│   │   ├── Auth/               # Komponen Login & Register
+│   │   └── Warga/              # Dashboard, CRUD pengaduan, & profil warga
+│   ├── Models/                 # Eloquent Models (User, Laporan)
+│   ├── Policies/               # Kebijakan otorisasi akses (LaporanPolicy)
+│   ├── Providers/              # Service Providers aplikasi
+│   ├── Services/               # Business logic layer (ComplaintManager)
+│   └── Support/                # Helper & utilitas (StoredImage)
+├── bootstrap/                  # Inisialisasi framework, routing, & middleware
+├── config/                     # File konfigurasi aplikasi (database, auth, ereport, dll.)
+├── database/                   # Pengelolaan skema dan data awal
+│   ├── factories/              # Model factories untuk pengujian
+│   ├── migrations/             # Migrasi struktur tabel database
+│   ├── schema/                 # Skema SQL siap pakai (Supabase PostgreSQL)
+│   └── seeders/                # Seeder akun admin & data demo
+├── lang/                       # File lokalisasi bahasa Indonesia (validasi & paginasi)
+├── public/                     # Aset publik & hasil kompilasi frontend (Vite build)
+├── resources/                  # Sumber aset frontend & tampilan antarmuka
+│   ├── css/                    # Stylesheet Tailwind CSS v4
+│   ├── js/                     # Entry point JavaScript
+│   └── views/                  # Template Blade (layouts, errors, components, livewire)
+├── routes/                     # Definisi rute web (web.php) & console (console.php)
+├── storage/                    # Direktori penyimpanan log, cache, dan berkas unggahan
+├── tests/                      # Pengujian otomatis (Feature & Unit Test dengan Pest)
+├── .env.example                # Template variabel lingkungan (environment variables)
+├── .gitignore                  # Daftar berkas/folder yang dikecualikan dari Git
+├── composer.json               # Dependensi & skrip PHP (Composer)
+├── package.json                # Dependensi & skrip frontend (npm/Vite)
+├── vercel.json                 # Konfigurasi runtime & routing Vercel Serverless
+└── vite.config.js              # Konfigurasi bundler aset Vite
+```
+
+---
+
 ## 💻 Panduan Menjalankan Project (Lokal / Development)
 
 Ikuti langkah-langkah berikut untuk menjalankan aplikasi di komputer lokal Anda:
@@ -58,8 +105,8 @@ Pastikan perangkat Anda telah terpasang:
 
 ### 2. Kloning Repositori
 ```bash
-git clone https://github.com/ghozi30/E-Report.git
-cd E-Report
+git clone https://github.com/ghozi30/project-E-Report-Septian-Ghozi-Mustofa-260558302021.git
+cd project-E-Report-Septian-Ghozi-Mustofa-260558302021
 ```
 
 ### 3. Instalasi Dependensi
